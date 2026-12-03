@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "<MODELS_DIR>/models/Qwen3.8-FN-GSQ-RCO-IQ3_S.basalt",
+      "alias": "basalt-iq3s",
+      "gpu": "0",
+      "kv": "int8",
+      "vision": "dynamic",
+      "expert-profile-save": "<MODELS_DIR>/profiles/basalt-iq3s.prof",
+      "conversation-cache-dir": "<MODELS_DIR>/conv-cache/iq3s",
+      "route-tail-skip": 9,
+      "adapt-swaps": 192
+    },
+    {
+      "model": "<MODELS_DIR>/models/Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+      "alias": "basalt-nvfp4",
+      "gpu": "0",
+      "kv": "int8",
+      "vision": "dynamic",
+      "expert-profile-save": "<MODELS_DIR>/profiles/basalt-nvfp4.prof",
+      "conversation-cache-dir": "<MODELS_DIR>/conv-cache/nvfp4"
+    }
+  ],
+  "engine": {
+    "resident-experts": true,
+    "max-context": 262144,
+    "kv-resident": 0,
+    "prefill": "auto:8192",
+    "suffix-draft": 3,
+    "spec": 8,
+    "adapt-every": 1,
+    "adapt-swaps": 96,
+    "prompt-cache": 16,
+    "prompt-cache-every": 8192,
+    "conversation-cache-mib": 32768,
+    "conversation-cache-slots": 16,
+    "conversation-cache-disk-mib": 65536,
+    "answer-room": 16384,
+    "reasoning-budget-tokens": 65536,
+    "fit-max-tokens": true,
+    "vram-reserve-mib": 512,
+    "prefill-cpu-share": 0.5,
+    "route-tail-skip": 7,
+    "route-prior": 1.5,
+    "relaxed-drafting": 0.5
+  },
+  "server": {
+    "port": 8090
+  }
+}
