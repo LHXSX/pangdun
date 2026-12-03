@@ -1,0 +1,61 @@
+# Minimal DeepSeek Harness patch: local Basalt models + conservative compaction.
+# Replace nothing else. Do not commit real API keys or machine-local paths.
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: local-basalt
+    model: basalt-iq3s
+    reasoningEffort: high
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      local-basalt:
+        displayName: Local Basalt
+        apiKeyEnv: LOCAL_BASALT_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8091/v1
+        streamIdleTimeoutMs: 600000
+        retryPolicy:
+          mode: normal
+          maxRetries: 4
+          retryableCodes:
+            [
+              PI_AI_ERROR,
+              MALFORMED_RESPONSE,
+              STREAM_CLOSED,
+              EMPTY_RESPONSE,
+              RATE_LIMIT,
+              SERVER,
+              TIMEOUT,
+              TRANSPORT
+            ]
+        models:
+          - id: basalt-iq3s
+            name: basalt-iq3s (Qwen3.8 IQ3_S)
+            contextWindow: 262144
+            maxTokens: 65536
+            input: [text, image]
+            reasoningEfforts:
+              off:
+              low: low
+              medium: medium
+              high: high
+          - id: basalt-nvfp4
+            name: basalt-nvfp4 (Qwen3.8 NVFP4)
+            contextWindow: 262144
+            maxTokens: 65536
+            input: [text, image]
+            reasoningEfforts:
+              off:
+              low: low
+              medium: medium
+              high: high
+
+- id: compaction-basic
+  name: "@deepseek-ai/dsh-compaction-basic"
+  disabled: false
+  config:
+    thresholdRatio: 0.6
+    retainRatio: 0.2
